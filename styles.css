@@ -1140,14 +1140,22 @@ a {
 
 /* Scroll Reveal */
 .reveal {
-  opacity: 0;
-  transform: translateY(14px);
+  opacity: 1;
+  transform: translateY(0);
   transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+.icon-btn svg[hidden] {
+  display: none;
+}
+
+.sla-chart-header {
+  flex-wrap: wrap;
+}
+
+.sla-chart-title,
+.sla-chart-delta {
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
