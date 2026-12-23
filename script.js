@@ -84,14 +84,12 @@
       return null;
     }
   })();
-
   if (savedTheme === "light" || savedTheme === "dark") {
     applyTheme(savedTheme);
   }
 
   themeToggle.addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(next);
+    applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
   });
 
   menuToggle.addEventListener("click", () => {
@@ -105,6 +103,18 @@
       menuToggle.setAttribute("aria-expanded", "false");
     });
   });
+
+  // Aceternity Spotlight Card pointer tracking
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!prefersReduced) {
+    document.querySelectorAll(".spotlight-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+  }
 
   // Project filter tabs
   const filterTabs = document.querySelectorAll(".filter-tab");
@@ -178,25 +188,4 @@
       window.location.href = `mailto:${email}`;
     }
   });
-
-  // Scroll reveal
-  const reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    reveals.forEach((el) => {
-      if (!el.classList.contains("visible")) io.observe(el);
-    });
-  } else {
-    reveals.forEach((el) => el.classList.add("visible"));
-  }
 })();
