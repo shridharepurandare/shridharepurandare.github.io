@@ -3,32 +3,30 @@
   const themeToggle = document.getElementById("theme-toggle");
   const iconSun = document.getElementById("icon-sun");
   const iconMoon = document.getElementById("icon-moon");
-  const menuToggle = document.getElementById("menu-toggle");
-  const mobileNav = document.getElementById("mobile-nav");
   const toastEl = document.getElementById("toast");
 
   const PROJECT_DETAILS = {
     sla: {
       category: "BI & Power BI",
-      title: "Enterprise Operations & SLA Performance Command Center",
-      summary: "Designed an executive self-serve analytics layer on 3M+ service-ticket rows to eliminate manual weekly trackers and accelerate root-cause SLA decisions.",
+      title: "Enterprise Operations & SLA Command Center",
+      summary: "Designed an executive self-serve analytics layer on 3M+ service-ticket rows to eliminate manual weekly trackers and speed up SLA root-cause analysis.",
       highlights: [
         "Isolated 4 bottleneck stages behind 18% of SLA breaches using SQL CTEs and window functions.",
-        "Cut report load time from 18 seconds to under 3 seconds by refactoring DAX measures with variables and enforcing Query Folding.",
-        "Replaced 6 manual Excel trackers, saving 10 hours weekly across 3 regional teams and 25 managers.",
-        "Achieved 99.9% parity across 500K+ records through automated Pandas reconciliation.",
-        "Delivered MTD, QTD, and YTD time-intelligence measures enabling 5 staffing changes that shortened resolution time by 22%."
+        "Cut report load time from 18s to under 3s by rewriting DAX measures with variables and enforcing Query Folding.",
+        "Replaced 6 manual Excel trackers, saving 10 hrs/week across 3 regional teams and 25 managers.",
+        "Achieved 99.9% parity across 500K+ records through Pandas reconciliation.",
+        "Delivered MTD, QTD, and YTD measures guiding 5 staffing changes that shortened resolution time by 22%."
       ],
       tags: ["SQL", "Power BI", "DAX", "Power Query", "Excel", "Python"]
     },
     rfm: {
       category: "Python & Stats",
       title: "Customer Cohort Retention, RFM & A/B Testing Engine",
-      summary: "Built a statistical retention and experimentation suite to uncover churn drivers, guide marketing spend, and validate pricing experiments.",
+      summary: "Built a statistical retention and experimentation suite to uncover churn drivers, guide ad spend, and validate pricing tests.",
       highlights: [
         "Pinpointed churn drivers behind a 22% month-3 drop-off using 12-month SQL cohort matrices across 200K+ records.",
-        "Segmented customers into 5 actionable cohorts with Python RFM scoring, lifting 90-day retention by 8%.",
-        "Evaluated pricing A/B tests with SciPy t-tests, 95% confidence intervals, sample ratio mismatch checks, and statistical power analysis.",
+        "Segmented customers into 5 groups with Python RFM scoring, lifting 90-day retention by 8%.",
+        "Evaluated pricing A/B tests with SciPy t-tests, 95% CIs, sample ratio mismatch checks, and statistical power.",
         "Guided marketing to shift INR 1.2 Cr of ad spend toward 2 high-LTV channels via Tableau LOD dashboards.",
         "Forecasted monthly revenue retention in Python with 6% MAPE across 12 months of holdout data."
       ],
@@ -37,34 +35,34 @@
     dq: {
       category: "AWS & Data Quality",
       title: "Automated Data Quality & Anomaly Alerting Pipeline",
-      summary: "Engineered a serverless AWS validation framework to stop stale or broken upstream data before it reached executive dashboards.",
+      summary: "Serverless AWS validation framework stopping stale or broken upstream data before it reaches executive dashboards.",
       highlights: [
-        "Cut reported data discrepancies by 75% with EventBridge-scheduled Python checks across 12+ upstream tables for nulls, duplicates, and schema drift.",
-        "Reduced incident detection time from 4 hours to 5 minutes using SNS-triggered Slack and email alerts.",
-        "Safeguarded 15+ leadership dashboards from stale refreshes, eliminating 6 broken-report incidents over 3 quarters.",
-        "Sustained a 99.5% run rate across 10+ Lambda jobs with CloudWatch alarms and a Power BI quality scorecard covering 50K+ checks."
+        "Reduced reported discrepancies by 75% with EventBridge-scheduled Python checks across 12+ upstream tables.",
+        "Detected incidents within 5 minutes instead of 4 hours via SNS-triggered Slack and email alerts.",
+        "Safeguarded 15+ leadership dashboards, eliminating 6 broken-report incidents over 3 quarters.",
+        "Sustained a 99.5% run rate across 10+ Lambda jobs with CloudWatch alarms and a Power BI quality scorecard."
       ],
       tags: ["Python", "AWS Lambda", "EventBridge", "SNS", "CloudWatch", "Power BI"]
     },
     rag: {
       category: "AWS & AI",
       title: "Enterprise Analytics & SLA Knowledge Copilot (AWS RAG)",
-      summary: "Architected a secure hybrid retrieval-augmented generation assistant to answer SLA policy and metric definition questions directly from internal SOPs.",
+      summary: "Hybrid RAG assistant answering SLA policy and metric questions directly from internal SOPs with citations and least-privilege security.",
       highlights: [
         "Achieved 90% citation accuracy across 100 test queries over 200+ SOPs and CSV summaries.",
-        "Streamlined ingestion with Python, embedding and indexing 5K+ chunks into OpenSearch Serverless.",
-        "Launched a Streamlit interface for 20+ pilot users, deflecting 40% of ad-hoc analyst lookups and boosting relevance from 68% to 89%.",
-        "Enforced IAM least-privilege roles and PII masking, passing 100% of 15 role-based access tests."
+        "Embedded and indexed 5K+ chunks into OpenSearch Serverless with Python.",
+        "Launched a Streamlit UI for 20+ pilot users, deflecting 40% of ad-hoc analyst lookups and boosting relevance from 68% to 89%.",
+        "Locked down access with IAM least-privilege roles and PII masking, passing 100% of 15 RBAC tests."
       ],
       tags: ["AWS Bedrock", "S3", "Lambda", "OpenSearch", "Streamlit"]
     }
   };
 
-  function showToast(message) {
-    toastEl.textContent = message;
+  function showToast(msg) {
+    toastEl.textContent = msg;
     toastEl.classList.add("show");
-    clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2400);
   }
 
   function applyTheme(theme) {
@@ -72,65 +70,52 @@
     const isLight = theme === "light";
     iconSun.hidden = isLight;
     iconMoon.hidden = !isLight;
-    try {
-      localStorage.setItem("sp-theme", theme);
-    } catch (_) {}
+    try { localStorage.setItem("sp-theme", theme); } catch (_) {}
   }
 
-  const savedTheme = (() => {
-    try {
-      return localStorage.getItem("sp-theme");
-    } catch (_) {
-      return null;
-    }
-  })();
-  if (savedTheme === "light" || savedTheme === "dark") {
-    applyTheme(savedTheme);
-  }
+  const saved = (() => { try { return localStorage.getItem("sp-theme"); } catch (_) { return null; } })();
+  if (saved === "light" || saved === "dark") applyTheme(saved);
 
   themeToggle.addEventListener("click", () => {
     applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
   });
 
-  menuToggle.addEventListener("click", () => {
-    const isOpen = mobileNav.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  mobileNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileNav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
+  // Work Experience Accordion (Magic UI signature)
+  document.querySelectorAll('.resume-item[data-expandable="true"]').forEach((item) => {
+    const btn = item.querySelector(".resume-trigger");
+    btn.addEventListener("click", () => {
+      const isOpen = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
     });
   });
 
-  // Aceternity Spotlight Card pointer tracking
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!prefersReduced) {
-    document.querySelectorAll(".spotlight-card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  // Magic UI Magnetic Floating Dock magnification
+  const dock = document.getElementById("magic-dock");
+  const dockItems = dock ? Array.from(dock.querySelectorAll(".dock-item")) : [];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (dock && !reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+    dock.addEventListener("pointermove", (e) => {
+      dockItems.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const center = rect.left + rect.width / 2;
+        const dist = Math.abs(e.clientX - center);
+        const scale = Math.max(0, 1 - dist / 110);
+        const size = 42 + scale * 18;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+      });
+    });
+
+    dock.addEventListener("pointerleave", () => {
+      dockItems.forEach((el) => {
+        el.style.width = "42px";
+        el.style.height = "42px";
       });
     });
   }
 
-  // Project filter tabs
-  const filterTabs = document.querySelectorAll(".filter-tab");
-  const projectCards = document.querySelectorAll(".project-card");
-
-  filterTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const filter = tab.dataset.filter;
-      filterTabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
-      projectCards.forEach((card) => {
-        card.hidden = filter !== "all" && card.dataset.category !== filter;
-      });
-    });
-  });
-
-  // Case study modal
+  // Case Study Modal
   const modal = document.getElementById("project-modal");
   const modalClose = document.getElementById("modal-close");
   const modalCategory = document.getElementById("modal-category");
@@ -148,7 +133,7 @@
     modalTitle.textContent = data.title;
     modalSummary.textContent = data.summary;
     modalHighlights.innerHTML = data.highlights.map((h) => `<li>${h}</li>`).join("");
-    modalTags.innerHTML = data.tags.map((t) => `<span class="tag">${t}</span>`).join("");
+    modalTags.innerHTML = data.tags.map((t) => `<span class="proj-tag">${t}</span>`).join("");
     modal.hidden = false;
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
@@ -167,17 +152,12 @@
   });
 
   modalClose.addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
-  });
-
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal.classList.contains("open")) {
-      closeModal();
-    }
+    if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
   });
 
-  // Copy email button
+  // Copy email
   const copyBtn = document.getElementById("copy-email");
   copyBtn.addEventListener("click", async () => {
     const email = copyBtn.dataset.email;
