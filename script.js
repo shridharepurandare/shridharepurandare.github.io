@@ -76,8 +76,43 @@
   const saved = (() => { try { return localStorage.getItem("sp-theme"); } catch (_) { return null; } })();
   if (saved === "light" || saved === "dark") applyTheme(saved);
 
-  themeToggle.addEventListener("click", () => {
-    applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  themeToggle.addEventListener("click", (e) => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reduced && document.startViewTransition) {
+      const rect = themeToggle.getBoundingClientRect();
+      const x = e.clientX || rect.left + rect.width / 2;
+      const y = e.clientY || rect.top + rect.height / 2;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      const transition = document.startViewTransition(() => {
+        applyTheme(next);
+      });
+
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`
+            ]
+          },
+          {
+            duration: 520,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)"
+          }
+        );
+      }).catch(() => {});
+    } else {
+      root.classList.add("theme-animating");
+      applyTheme(next);
+      setTimeout(() => root.classList.remove("theme-animating"), 460);
+    }
   });
 
   // Work Experience Accordion (Magic UI signature)
