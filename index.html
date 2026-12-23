@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -453,29 +453,72 @@
       </div>
     </section>
 
-    <!-- Education -->
+    <!-- Education, Certifications & Recognition -->
     <section id="education" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Credentials</span>
-          <h2 class="section-title">Education &amp; Certifications</h2>
+          <span class="section-eyebrow">Credentials &amp; Recognition</span>
+          <h2 class="section-title">Education, Certifications &amp; Impact</h2>
+          <p class="section-desc">Academic foundation, cloud certification, and leadership recognition earned delivering enterprise analytics.</p>
         </div>
 
         <div class="edu-grid">
           <div class="spotlight-card edu-card">
-            <span class="edu-year">2021</span>
+            <div class="edu-card-top">
+              <span class="edu-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+              </span>
+              <span class="edu-year">2021</span>
+            </div>
             <h3>Master of Computer Applications (MCA)</h3>
-            <p>BMS Institute of Engineering, Bengaluru &bull; CGPA: 8.13</p>
+            <p>BMS Institute of Engineering, Bengaluru</p>
+            <span class="edu-meta">CGPA: 8.13 &bull; Face Recognition Project</span>
           </div>
+
           <div class="spotlight-card edu-card">
-            <span class="edu-year">2019</span>
+            <div class="edu-card-top">
+              <span class="edu-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              </span>
+              <span class="edu-year">2019</span>
+            </div>
             <h3>Bachelor of Computer Applications (BCA)</h3>
-            <p>Govindram Sekseria Science College, Belgaum &bull; 68%</p>
+            <p>Govindram Sekseria Science College, Belgaum</p>
+            <span class="edu-meta">68% &bull; Online Auction System</span>
           </div>
+
           <div class="spotlight-card edu-card">
-            <span class="edu-year">Certifications</span>
+            <div class="edu-card-top">
+              <span class="edu-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+              </span>
+              <span class="edu-year">Certified</span>
+            </div>
             <h3>AWS Associate Cloud Architect</h3>
-            <p>Plus Data Analytics Certification (Udemy) &bull; Team Recognition Award at TCS</p>
+            <p>Cloud architecture &amp; serverless analytics stack, plus Data Analytics Certification (Udemy).</p>
+            <span class="edu-meta">AWS &bull; Data Analytics</span>
+          </div>
+        </div>
+
+        <div class="recognition-grid">
+          <div class="spotlight-card recognition-card">
+            <span class="recognition-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
+            </span>
+            <div>
+              <strong>Team Recognition Award &mdash; TCS</strong>
+              <span>Spearheaded migration of 6 manual Excel MIS reports to Power BI, saving 300+ analyst hours annually across 2 business units.</span>
+            </div>
+          </div>
+
+          <div class="spotlight-card recognition-card">
+            <span class="recognition-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </span>
+            <div>
+              <strong>Mentoring &amp; Code Quality</strong>
+              <span>Mentored 4 junior analysts on SQL optimization and DAX best practices, lifting query review pass rate from 70% to 95%.</span>
+            </div>
           </div>
         </div>
       </div>
@@ -486,16 +529,27 @@
       <div class="container">
         <div class="spotlight-card contact-box">
           <div>
-            <h2>Let's work together on your data challenges.</h2>
-            <p>Available for Data Analyst, BI Analyst, and Analytics Engineering opportunities across Bengaluru and remote teams.</p>
+            <div class="contact-eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              AVAILABLE FOR NEW OPPORTUNITIES
+            </div>
+            <h2>Let's turn your data into <span class="gradient-text">clarity.</span></h2>
+            <p>Open to Data Analyst, BI Analyst, and Analytics Engineering roles across Bengaluru, hybrid, and remote teams. Always happy to chat about SQL, Power BI, or AWS pipelines.</p>
           </div>
-          <div class="contact-actions">
-            <button id="copy-email" type="button" class="btn btn-primary" data-email="shridharph97@gmail.com">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-              <span>Copy Email</span>
-            </button>
-            <a href="https://www.linkedin.com/in/shridharpurandare" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
-            <a href="https://github.com/shridharepurandare" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+          <div class="contact-panel">
+            <div class="contact-actions">
+              <button id="copy-email" type="button" class="btn btn-primary" data-email="shridharph97@gmail.com">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span>Copy Email</span>
+              </button>
+              <a href="assets/Shridhar_Purandare_Resume.pdf" class="btn btn-secondary" download>Resume PDF</a>
+              <a href="https://www.linkedin.com/in/shridharpurandare" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+            </div>
+            <div class="contact-meta-row">
+              <span>shridharph97@gmail.com</span>
+              <span>&bull;</span>
+              <span>Bengaluru, India (IST)</span>
+            </div>
           </div>
         </div>
       </div>
@@ -503,9 +557,56 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>&copy; 2026 Shridhar Purandare. Built for GitHub Pages.</span>
-      <span class="mono">shridharph97@gmail.com &bull; Bengaluru, India</span>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand" aria-label="Shridhar Purandare home">
+            <span class="brand-mark" aria-hidden="true">SP</span>
+            <span>Shridhar Purandare</span>
+          </a>
+          <p>Data Analyst with 5+ years at Tata Consultancy Services turning complex CRM, operations, and cloud data into fast, reliable decisions.</p>
+          <div class="footer-socials">
+            <a href="https://www.linkedin.com/in/shridharpurandare" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn profile">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href="https://github.com/shridharepurandare" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub profile">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            </a>
+            <a href="mailto:shridharph97@gmail.com" class="icon-btn" aria-label="Send email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="#projects">Case Studies</a></li>
+            <li><a href="#experience">Work Experience</a></li>
+            <li><a href="#skills">Technical Toolkit</a></li>
+            <li><a href="#education">Education &amp; Awards</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Repositories &amp; Links</h3>
+          <ul>
+            <li><a href="https://github.com/shridharepurandare/dax-projects" target="_blank" rel="noopener noreferrer">dax-projects</a></li>
+            <li><a href="https://github.com/shridharepurandare/powerbi-project" target="_blank" rel="noopener noreferrer">powerbi-project</a></li>
+            <li><a href="assets/Shridhar_Purandare_Resume.pdf" download>Download Resume (PDF)</a></li>
+            <li><a href="https://github.com/shridharepurandare" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Shridhar Purandare. Hosted on GitHub Pages.</span>
+        <a href="#top" class="back-top-btn">
+          <span>Back to top</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        </a>
+      </div>
     </div>
   </footer>
 
