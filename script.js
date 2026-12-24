@@ -27,7 +27,7 @@
         "Pinpointed churn drivers behind a 22% month-3 drop-off using 12-month SQL cohort matrices across 200K+ records.",
         "Segmented customers into 5 groups with Python RFM scoring, lifting 90-day retention by 8%.",
         "Evaluated pricing A/B tests with SciPy t-tests, 95% CIs, sample ratio mismatch checks, and statistical power.",
-        "Guided marketing to shift INR 1.2 Cr of ad spend toward 2 high-LTV channels via Tableau LOD dashboards.",
+        "Guided marketing to shift ~€120K / $130K (INR 1.2 Cr) of ad spend toward 2 high-LTV channels via Tableau LOD dashboards.",
         "Forecasted monthly revenue retention in Python with 6% MAPE across 12 months of holdout data."
       ],
       tags: ["SQL", "Python", "Pandas", "NumPy", "SciPy", "Tableau"]
@@ -39,7 +39,7 @@
       highlights: [
         "Reduced reported discrepancies by 75% with EventBridge-scheduled Python checks across 12+ upstream tables.",
         "Detected incidents within 5 minutes instead of 4 hours via SNS-triggered Slack and email alerts.",
-        "Safeguarded 15+ leadership dashboards, eliminating 6 broken-report incidents over 3 quarters.",
+        "Safeguarded 15+ leadership dashboards across decisions tied to ~€200K+ / $215K+ (INR 2 Cr+), eliminating 6 broken-report incidents over 3 quarters.",
         "Sustained a 99.5% run rate across 10+ Lambda jobs with CloudWatch alarms and a Power BI quality scorecard."
       ],
       tags: ["Python", "AWS Lambda", "EventBridge", "SNS", "CloudWatch", "Power BI"]
